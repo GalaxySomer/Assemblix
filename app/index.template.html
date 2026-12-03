@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assemblix</title>
+<!--@STYLES-->
+</head>
+<body>
+<header id="bar">
+  <span id="hub-switcher"></span>
+  <span class="logo"><img src="core/assets/assemblix.svg" alt="">Assemblix</span>
+  <button class="folder-chip" id="btnFolder" title="Ordner wechseln"><span class="fc-ic">📁</span><span id="folderName">Kein Ordner</span></button>
+  <span class="spacer"></span>
+  <div class="runbar">
+    <button class="rb run" id="btnRun" title="Übersetzen und in der Simulation starten / weiterlaufen lassen (F5)"><svg viewBox="0 0 16 16"><path d="M4 2.8v10.4a.8.8 0 0 0 1.2.7l8.4-5.2a.8.8 0 0 0 0-1.4L5.2 2.1a.8.8 0 0 0-1.2.7z"/></svg><span>Simulieren</span></button>
+    <button class="rb" id="btnPause" title="Anhalten (Umschalt+F5)" disabled><svg viewBox="0 0 16 16"><rect x="3.5" y="3" width="3.2" height="10" rx="1"/><rect x="9.3" y="3" width="3.2" height="10" rx="1"/></svg></button>
+    <span class="rb-sep"></span>
+    <button class="rb" id="btnInto" title="Einzelschritt – in Unterprogramme hinein (F11)">⤵<span class="rb-l">Schritt</span></button>
+    <button class="rb" id="btnOver" title="Prozedurschritt – Unterprogramm in einem Rutsch (F10)">↷<span class="rb-l">Über</span></button>
+    <button class="rb" id="btnOut" title="Rücksprung – bis zum Ende des Unterprogramms (Umschalt+F11)">⤴</button>
+    <button class="rb" id="btnReset" title="Neu übersetzen und von vorn starten (Strg+Umschalt+F5)">⟲</button>
+    <select class="rb-sel" id="selSpeed" title="Tempo"><option value="real">Echtzeit</option><option value="fast">So schnell wie möglich</option><option value="slow">Zeitlupe</option></select>
+    <select class="rb-sel" id="selFreq" title="Taktfrequenz"><option value="16000000">16 MHz</option><option value="8000000">8 MHz</option><option value="1000000">1 MHz</option></select>
+    <span class="rb-sep" data-feature="arduino"></span>
+    <button class="rb up" id="btnUpload" data-feature="arduino" title="Programm auf den angeschlossenen Arduino laden (Strg+U)"><svg viewBox="0 0 16 16"><path d="M8 1.5 3.5 6.2h3V11h3V6.2h3z"/><rect x="3" y="12.5" width="10" height="2" rx="1"/></svg><span>Auf Arduino</span></button>
+  </div>
+  <span class="spacer"></span>
+  <button class="board-chip" id="boardChip" data-feature="arduino" title="Angeschlossenen Arduino suchen"><span class="dot"></span><span id="boardText">Arduino suchen</span></button>
+  <div class="dd">
+    <button class="ib" id="btnMore" aria-haspopup="menu" title="Mehr">⋯</button>
+    <div class="drop right" id="moreMenu" role="menu">
+      <button data-m="new"><span>＋</span>Neue Datei<small>Strg+N</small></button>
+      <button data-m="save"><span>💾</span>Speichern<small>Strg+S</small></button>
+      <button data-m="saveas"><span>⇩</span>Speichern unter …<small>Strg+Umschalt+S</small></button>
+      <button data-m="hex"><span>⤓</span>Als HEX-Datei speichern</button>
+      <button data-m="palette"><span>⌘</span>Befehlspalette<small>Strg+Umschalt+P</small></button>
+      <hr>
+      <button data-m="examples"><span>✨</span>Beispiele</button>
+      <button data-m="font"><span>A</span>Schriftgröße<small>Strg+± </small></button>
+      <button data-m="settings"><span>◐</span>Farben …</button>
+      <hr>
+      <button data-m="reveal"><span>📂</span>Ordner im Explorer zeigen</button>
+      <button data-m="folder"><span>📁</span>Anderen Ordner wählen …</button>
+    </div>
+  </div>
+</header>
+
+<aside id="side">
+  <div class="side-head"><span>Dateien</span><span class="spacer"></span>
+    <button class="ib sm" id="btnNewFile" title="Neue Assembler-Datei">＋</button>
+    <button class="ib sm" id="btnNewDir" title="Neuer Ordner">🗀</button>
+    <button class="ib sm" id="btnRefresh" title="Neu einlesen">↻</button></div>
+  <div id="tree"></div>
+  <div class="side-head" id="linkHead" hidden><span>Verbunden</span><span class="live-dot" title="Live verbunden"></span></div>
+  <div id="linkList" hidden></div>
+</aside>
+
+<main id="main">
+  <div id="tabs"></div>
+  <div id="editorHost"></div>
+  <div id="welcome" hidden>
+    <div class="wl">
+      <h1>Assembler für den Arduino</h1>
+      <p class="wl-sub">ATmega328P programmieren, Schritt für Schritt simulieren, mit Bauteilen ausprobieren und auf den echten Arduino laden.</p>
+      <div class="wl-acts">
+        <button class="wl-card" id="wlNew"><b>＋</b><span><strong>Neue Datei</strong><small>Strg+N · mit Grundgerüst</small></span></button>
+        <button class="wl-card" id="wlExamples"><b>✨</b><span><strong>Beispiel öffnen</strong><small>LED, Taster, Timer, Seriell …</small></span></button>
+        <button class="wl-card" id="wlScan" data-feature="arduino"><b>⚡</b><span><strong>Arduino scannen</strong><small>Board und Bauteile erkennen</small></span></button>
+      </div>
+      <h2 class="sec" id="recentHead" hidden>Zuletzt geöffnet</h2>
+      <div id="recent"></div>
+      <div class="wl-tip"><b>Skriva:</b> Assembler-Blöcke mit <i>◈ Assemblix</i> öffnen, Änderungen gehen live in beide Richtungen. <b>Codia</b> öffnet .asm-Dateien ebenfalls hier.</div>
+    </div>
+  </div>
+  <section id="panel">
+    <div class="p-head" id="panelHead">
+      <button class="p-tab on" data-p="console">Ausgabe</button>
+      <button class="p-tab" data-p="problems">Probleme <span class="badge" id="probCount" hidden></span></button>
+      <span class="spacer"></span>
+      <span class="small" id="runInfo"></span>
+      <button class="ib sm" id="btnClear" title="Ausgabe leeren">⌫</button>
+      <button class="ib sm" id="btnPanel" title="Bereich ein-/ausklappen">▾</button>
+    </div>
+    <div class="p-body">
+      <div id="console" class="p-view on"><pre id="out"></pre></div>
+      <div id="problems" class="p-view"></div>
+    </div>
+  </section>
+</main>
+
+<aside id="bench">
+  <div class="b-tabs" id="benchTabs">
+    <button data-b="circ" data-feature="schaltung" class="on">🔌 Schaltung</button>
+    <button data-b="cpu">Register</button>
+    <button data-b="io">I/O</button>
+    <button data-b="mem">Speicher</button>
+    <button data-b="dis">Disassembly</button>
+    <button data-b="ser">Seriell</button>
+    <button data-b="ard" data-feature="arduino">⚡ Arduino</button>
+  </div>
+  <div class="ad-msg" hidden></div>
+  <div class="b-body">
+    <div class="b-pane" data-b="circ" id="tabCirc" data-feature="schaltung"></div>
+    <div class="b-pane ad-pane" data-b="cpu" data-p="cpu" hidden></div>
+    <div class="b-pane ad-pane" data-b="io" data-p="io" hidden></div>
+    <div class="b-pane" data-b="mem" hidden><div class="ad-memhead"><select class="ad-memkind"><option value="data">Datenspeicher (SRAM, I/O, Register)</option><option value="flash">Programmspeicher (Flash)</option><option value="eeprom">EEPROM</option></select></div><div class="ad-mem"></div></div>
+    <div class="b-pane" data-b="dis" hidden><div class="ad-code" tabindex="0"></div></div>
+    <div class="b-pane" data-b="ser" hidden><div class="ad-serhead small"><span class="ad-baud"></span><span class="spacer"></span><button class="btn sm ad-serclr" title="Ausgabe leeren">Leeren</button></div><pre class="ad-ser"></pre>
+      <div class="ad-serin"><input placeholder="An den simulierten Arduino senden (Enter) …" spellcheck="false"><label class="small"><input type="checkbox" checked> \n anhängen</label></div></div>
+    <div class="b-pane" data-b="ard" id="tabArd" data-feature="arduino" hidden></div>
+  </div>
+</aside>
+
+<footer id="status">
+  <span id="stFile"></span><span id="stLink"></span><span class="ad-state"></span><span class="ad-cyc"></span><span class="ad-sw" title="Stoppuhr – Klick setzt sie auf 0"></span><span class="ad-pcs"></span>
+  <span class="spacer"></span><span class="ad-led" title="LED „L“ an Pin 13 (PB5)"><i></i>L</span><span id="stPos"></span><span class="st-fix">ATmega328P</span>
+</footer>
+
+<div id="toast"></div>
+<div id="pal" hidden><div class="pal-box"><input id="palIn" spellcheck="false" autocomplete="off"><div id="palList"></div></div></div>
+<div id="dlg" hidden><form class="dlg-box" id="dlgBox"><b id="dlgTitle"></b><div id="dlgBody"></div><div class="dlg-acts"><button type="button" class="btn" id="dlgCancel">Abbrechen</button><button class="btn primary" id="dlgOk">OK</button></div></form></div>
+<!--@DATA-->
+<!--@SCRIPTS-->
+</body>
+</html>

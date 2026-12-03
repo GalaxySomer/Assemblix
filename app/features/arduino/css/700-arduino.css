@@ -1,0 +1,38 @@
+/* ---------- Arduino-Bereich in der Werkbank ---------- */
+#tabArd { padding: 10px 12px 14px; gap: 12px; display: flex; flex-direction: column; overflow: auto; }
+#tabArd[hidden] { display: none; }
+.ar-sec { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--panel); display: flex; flex-direction: column; gap: 8px; }
+.ar-sec[hidden] { display: none; }
+.ar-h { font-weight: 700; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.ar-h .small { text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--accent-ink); }
+.ar-row { display: flex; gap: 6px; align-items: center; }
+.ar-row select, .ar-addpin, .ar-kind { flex: 1; min-width: 0; font-size: 12.5px; padding: 5px 6px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--panel); color: var(--text); }
+.ar-row .spacer { flex: 1; }
+.ar-board { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 13px; }
+.ar-dot { width: 10px; height: 10px; border-radius: 50%; background: #9aa5b1; flex: none; }
+.ar-board.ok .ar-dot { background: #22c07e; box-shadow: 0 0 0 3px rgba(34,192,126,.2); }
+.ar-board.warn .ar-dot { background: #e0a100; }
+.ar-board.busy .ar-dot { background: #0b7ea8; animation: pulse 1s ease-in-out infinite; }
+.ar-acts { display: flex; gap: 6px; flex-wrap: wrap; }
+.ar-msg { padding: 7px 10px; border-radius: 9px; background: #eaf4ff; color: #1f3b63; line-height: 1.45; }
+.ar-msg.ok { background: var(--ok-soft); color: var(--ok); }
+.ar-msg.err { background: #fdeceb; color: #8a1c14; }
+.ar-msg.warn { background: var(--warn-soft); color: var(--warn); }
+body.dark .ar-msg { background: #16283b; color: #bcd7f5; }
+body.dark .ar-msg.ok { color: #7fe6b8; }
+body.dark .ar-msg.err { background: #3a1c1c; color: #ffb4ae; }
+body.dark .ar-msg.warn { color: #ffe1a1; }
+.ar-ser { margin: 0; min-height: 120px; max-height: 300px; overflow: auto; padding: 8px 10px; background: #10181a; color: #d9f2e6; border-radius: 10px; font: 12.5px/1.5 var(--mono); white-space: pre-wrap; }
+.ar-sin { flex: 1; font-family: var(--mono); font-size: 12.5px; }
+.ar-nl { display: flex; align-items: center; gap: 3px; white-space: nowrap; }
+.ar-log { margin: 6px 0 0; max-height: 220px; overflow: auto; font: 11.5px/1.45 var(--mono); white-space: pre-wrap; color: var(--muted); }
+.ar-logbox summary { cursor: pointer; color: var(--muted); }
+.ar-prog { height: 8px; border-radius: 4px; background: var(--panel-2); overflow: hidden; }
+.ar-prog i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .15s linear; }
+.ar-items { display: flex; flex-direction: column; gap: 4px; }
+.ar-item { display: grid; grid-template-columns: auto 92px 36px 1fr; align-items: center; gap: 6px; padding: 4px 6px; border-radius: 8px; background: var(--panel-2); }
+.ar-item small { color: var(--muted); font-size: 11.5px; line-height: 1.3; }
+.ar-item .ar-kind { flex: none; padding: 2px 4px; }
+.ar-note, .muted { color: var(--muted); }
+.ar-nohub { color: var(--muted); padding: 4px 2px; }
+body.ard-busy #btnUpload { animation: pulse 1.2s ease-in-out infinite; }

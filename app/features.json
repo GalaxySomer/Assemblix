@@ -1,0 +1,54 @@
+{
+  "app": "Assemblix",
+  "requires": {
+    "hub": "2.6.0"
+  },
+  "features": [
+    {
+      "id": "core",
+      "name": "Grundprogramm",
+      "required": true,
+      "icon": "◈",
+      "desc": "Editor für AVR-Assembler (ATmega328P, Syntax wie Microchip Studio) mit Farben, Vorschlägen und Erklärungen, Übersetzen mit verständlichen Fehlermeldungen, Simulator mit Debugger (Einzelschritt, Haltepunkte, Register, I/O, Speicher, serielle Ausgabe) und Live-Bearbeitung von Assembler-Blöcken aus Skriva und Codia."
+    },
+    {
+      "id": "schaltung",
+      "name": "Arduino-Schaltung",
+      "icon": "🔌",
+      "desc": "Arduino Uno mit Steckbrett, LEDs, Tastern, Schaltern, Potis, 7-Segment-Anzeige und Summer aufbauen und das Programm live daran ausprobieren. Bauteile lassen sich automatisch aus dem Code ableiten."
+    },
+    {
+      "id": "arduino",
+      "name": "Echter Arduino",
+      "icon": "⚡",
+      "deps": ["schaltung"],
+      "desc": "Scan: findet einen angeschlossenen Arduino, erkennt LEDs, Taster und Potis an den Pins und öffnet sie als Schaltung. Programme auf den Arduino laden (avrdude) und mit dem seriellen Monitor mitlesen."
+    }
+  ],
+  "settings": [
+    {
+      "id": "design",
+      "title": "Farben",
+      "desc": "Hell, dunkel oder automatisch wie in Windows eingestellt. Du kannst jederzeit wechseln, auch während Assemblix offen ist.",
+      "default": "system",
+      "choices": [
+        {
+          "id": "hell",
+          "name": "Hell",
+          "preview": { "bg": "#ffffff", "bar": "#eef6f2", "side": "#f6f9f8", "text": "#c6cfd0", "accent": "#12a46a" }
+        },
+        {
+          "id": "dunkel",
+          "name": "Dunkel",
+          "preview": { "bg": "#121a1c", "bar": "#1b2628", "side": "#162022", "text": "#43575b", "accent": "#2fd08c" }
+        },
+        {
+          "id": "system",
+          "name": "Automatisch",
+          "desc": "Folgt der Einstellung von Windows.",
+          "preview": { "bg": "#ffffff", "bar": "#1b2628", "side": "#162022", "text": "#9aabaf", "accent": "#12a46a" }
+        }
+      ]
+    }
+  ]
+}

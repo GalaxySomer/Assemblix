@@ -1,0 +1,309 @@
+{
+ "schema": 1,
+ "app": "Assemblix",
+ "version": "1.0.0",
+ "date": "2026-12-03",
+ "repo": "GalaxySomer/Assemblix",
+ "branch": "main",
+ "hub": {
+  "latest": "2.6.0",
+  "release": "https://github.com/GalaxySomer/Mitschriften_HUB/releases/tag/hub-v2.6.0"
+ },
+ "requires": {
+  "hub": "2.6.0"
+ },
+ "settings": [
+  {
+   "id": "design",
+   "title": "Farben",
+   "desc": "Hell, dunkel oder automatisch wie in Windows eingestellt. Du kannst jederzeit wechseln, auch während Assemblix offen ist.",
+   "default": "system",
+   "choices": [
+    {
+     "id": "hell",
+     "name": "Hell",
+     "preview": {
+      "bg": "#ffffff",
+      "bar": "#eef6f2",
+      "side": "#f6f9f8",
+      "text": "#c6cfd0",
+      "accent": "#12a46a"
+     }
+    },
+    {
+     "id": "dunkel",
+     "name": "Dunkel",
+     "preview": {
+      "bg": "#121a1c",
+      "bar": "#1b2628",
+      "side": "#162022",
+      "text": "#43575b",
+      "accent": "#2fd08c"
+     }
+    },
+    {
+     "id": "system",
+     "name": "Automatisch",
+     "desc": "Folgt der Einstellung von Windows.",
+     "preview": {
+      "bg": "#ffffff",
+      "bar": "#1b2628",
+      "side": "#162022",
+      "text": "#9aabaf",
+      "accent": "#12a46a"
+     }
+    }
+   ]
+  }
+ ],
+ "features": [
+  {
+   "id": "core",
+   "name": "Grundprogramm",
+   "required": true,
+   "icon": "◈",
+   "desc": "Editor für AVR-Assembler (ATmega328P, Syntax wie Microchip Studio) mit Farben, Vorschlägen und Erklärungen, Übersetzen mit verständlichen Fehlermeldungen, Simulator mit Debugger (Einzelschritt, Haltepunkte, Register, I/O, Speicher, serielle Ausgabe) und Live-Bearbeitung von Assembler-Blöcken aus Skriva und Codia.",
+   "deps": [],
+   "version": "1.0.0",
+   "size": 797890,
+   "hash": "fdb0a9b0f3d449e6829027beea527affe645ce6e0a9ce717324ddb11965a48f2"
+  },
+  {
+   "id": "schaltung",
+   "name": "Arduino-Schaltung",
+   "icon": "🔌",
+   "desc": "Arduino Uno mit Steckbrett, LEDs, Tastern, Schaltern, Potis, 7-Segment-Anzeige und Summer aufbauen und das Programm live daran ausprobieren. Bauteile lassen sich automatisch aus dem Code ableiten.",
+   "deps": [],
+   "required": false,
+   "version": "1.0.0",
+   "size": 85230,
+   "hash": "67d1bd2107904e714759b63539e6be863243a8938528b5d2a929bb29e74ff459"
+  },
+  {
+   "id": "arduino",
+   "name": "Echter Arduino",
+   "icon": "⚡",
+   "deps": [
+    "schaltung"
+   ],
+   "desc": "Scan: findet einen angeschlossenen Arduino, erkennt LEDs, Taster und Potis an den Pins und öffnet sie als Schaltung. Programme auf den Arduino laden (avrdude) und mit dem seriellen Monitor mitlesen.",
+   "required": false,
+   "version": "1.0.0",
+   "size": 10678323,
+   "hash": "4563a73aa96bede14b8e9c28f5bf5a446e980aaa6f74c2333271b37c882558a6"
+  }
+ ],
+ "files": [
+  {
+   "path": "index.template.html",
+   "feature": "core",
+   "type": "template",
+   "size": 8422,
+   "sha256": "c17d423ecc294bd54ac05af16328c05e8c8647b0827893f90cffe6a6ad926334"
+  },
+  {
+   "path": "core/css/100-assemblix.css",
+   "feature": "core",
+   "type": "css",
+   "size": 30268,
+   "sha256": "dd614bf0a1366db4654b743082179bd3832e49519d4fb6d03d681839b05c9352"
+  },
+  {
+   "path": "features/schaltung/css/400-schaltung.css",
+   "feature": "schaltung",
+   "type": "css",
+   "size": 7157,
+   "sha256": "1c77c64ef95a6deeed565b6176675631ddbea42a9775fa22e10bd1b47fb18b15"
+  },
+  {
+   "path": "features/arduino/css/700-arduino.css",
+   "feature": "arduino",
+   "type": "css",
+   "size": 3231,
+   "sha256": "ac972f3589e288164a0b58a182cbbcf07d8073dceb706ed5721f9b289411cbd3"
+  },
+  {
+   "path": "features/arduino/data/arduino_sonde.asm",
+   "feature": "arduino",
+   "type": "data",
+   "id": "arduino_sonde",
+   "size": 3308,
+   "sha256": "a2d3f17e14cdf71581c0e55bdde4d506c1087547e0a41ca0cbf5f480e1cc7535"
+  },
+  {
+   "path": "core/js/050-codemirror.js",
+   "feature": "core",
+   "type": "js",
+   "size": 481491,
+   "sha256": "1f770cdbed41f46bf37c728ab45d5ecda5ebb6f57ab0357c1ea5c1d53048c879"
+  },
+  {
+   "path": "core/js/060-avr8js.min.js",
+   "feature": "core",
+   "type": "js",
+   "size": 49111,
+   "sha256": "cbb9147cb61e440f67cc162f0c66b47a9be3f72b9e5c38c1a83d6cb0aed44b03"
+  },
+  {
+   "path": "core/js/100-basis.js",
+   "feature": "core",
+   "type": "js",
+   "size": 4435,
+   "sha256": "4649b959430da158efed2c6f7957aff34ac63a5cb2b7996cfbc5609c8ace5124"
+  },
+  {
+   "path": "core/js/110-design.js",
+   "feature": "core",
+   "type": "js",
+   "size": 2081,
+   "sha256": "f06934236c09e31f540adcff1d568616f515d28a56896a90483eece276380694"
+  },
+  {
+   "path": "core/js/200-dateien.js",
+   "feature": "core",
+   "type": "js",
+   "size": 9219,
+   "sha256": "1dd8c982f9021955b6204c22e95e9a5fb0bb381473539be4e728cb43fe7830c4"
+  },
+  {
+   "path": "core/js/300-editor.js",
+   "feature": "core",
+   "type": "js",
+   "size": 18851,
+   "sha256": "bc3f14e703f821aac7f70e0ef1fae4b73dce73991597eb1958ea8227db07cdac"
+  },
+  {
+   "path": "core/js/360-assembler.js",
+   "feature": "core",
+   "type": "js",
+   "size": 54076,
+   "sha256": "fdc6ae55e05cc87b05e04f1611de93e5a34b07bdcf010c7197b197530ce78ac3"
+  },
+  {
+   "path": "core/js/365-avr-sprache.js",
+   "feature": "core",
+   "type": "js",
+   "size": 4244,
+   "sha256": "e1b580fc80c111d20d13a70df1db129dcd9de08a4f0a65a791fc7b1a26de7088"
+  },
+  {
+   "path": "core/js/370-simulator.js",
+   "feature": "core",
+   "type": "js",
+   "size": 5229,
+   "sha256": "9df67d1d00a1a97cccf1ad38a7863e62304d78b42e59a521a7dad6569b169073"
+  },
+  {
+   "path": "core/js/380-beispiele.js",
+   "feature": "core",
+   "type": "js",
+   "size": 6829,
+   "sha256": "8675e0c80b79428fc1fb917a0d9bc9f2638c42dd10504ceb6dc9bd4238facd44"
+  },
+  {
+   "path": "core/js/390-bericht.js",
+   "feature": "core",
+   "type": "js",
+   "size": 8225,
+   "sha256": "b3405a1a6da96265d9b21036b3dabc7c89e630a5d84ceca7c64c70c2835f18b8"
+  },
+  {
+   "path": "core/js/400-ausgabe.js",
+   "feature": "core",
+   "type": "js",
+   "size": 4178,
+   "sha256": "07bfa1a387a2a434321fa05bad5ef031109fd63b1ba1b84d223c16d00c954547"
+  },
+  {
+   "path": "features/schaltung/js/410-schaltung.js",
+   "feature": "schaltung",
+   "type": "js",
+   "size": 34327,
+   "sha256": "0c6a459a63030f33d81f7f288bb83722fb32e9080c3213170e708993613856d0"
+  },
+  {
+   "path": "features/schaltung/js/415-bauteile.js",
+   "feature": "schaltung",
+   "type": "js",
+   "size": 12933,
+   "sha256": "a25c7ccf589bf0386d1f4cc5c6723aae1ab2fce2c381022622d11c32eb8201d6"
+  },
+  {
+   "path": "core/js/450-link.js",
+   "feature": "core",
+   "type": "js",
+   "size": 6884,
+   "sha256": "665903518f0e9b8832b5eb4065babf14c9257a9e844811766218f2c42355ee27"
+  },
+  {
+   "path": "core/js/500-debugger.js",
+   "feature": "core",
+   "type": "js",
+   "size": 30996,
+   "sha256": "cdce734e9fb206131052219cbfd0cc5e7bbdda34110fdf11735dd5652ed31ffb"
+  },
+  {
+   "path": "features/schaltung/js/520-schaltung-editor.js",
+   "feature": "schaltung",
+   "type": "js",
+   "size": 30813,
+   "sha256": "71ac0274a930e75c2aecfe2b79b44d93a6e996595ee5b74ef8b5fd5f912c1129"
+  },
+  {
+   "path": "core/js/600-app.js",
+   "feature": "core",
+   "type": "js",
+   "size": 6777,
+   "sha256": "e8454f9a6190b3b6dfe0947f7360a73ef078351b56b688127d292303ec962e20"
+  },
+  {
+   "path": "core/js/650-befehle.js",
+   "feature": "core",
+   "type": "js",
+   "size": 5675,
+   "sha256": "0be77e6935f3c181d5b0e002bb28ae5801496ae264be0d44801b571e329905d0"
+  },
+  {
+   "path": "features/arduino/js/700-arduino.js",
+   "feature": "arduino",
+   "type": "js",
+   "size": 24958,
+   "sha256": "4b86ea65e131b221b347095565df8f8d9b199bad11b38345a4eacc3dec1baca4"
+  },
+  {
+   "path": "core/js/900-start.js",
+   "feature": "core",
+   "type": "js",
+   "size": 1118,
+   "sha256": "a5406b4db6f35b3a0f16158a113bc78d5490f8755bbe6e65f512792736ada547"
+  },
+  {
+   "path": "features/arduino/tools/avrdude.conf",
+   "feature": "arduino",
+   "type": "tool",
+   "size": 931626,
+   "sha256": "e75250cffc416f0b6be6bb8491a0f075f45ec7c6673a56a60a15d63586f164ec"
+  },
+  {
+   "path": "features/arduino/tools/avrdude.exe",
+   "feature": "arduino",
+   "type": "tool",
+   "size": 9715200,
+   "sha256": "525533521be9bb77ee92dfd86fb49fe4ffdce05196ddcb4e8506fe49754f35c8"
+  },
+  {
+   "path": "core/assets/assemblix.png",
+   "feature": "core",
+   "type": "asset",
+   "size": 59054,
+   "sha256": "fffd6f10d6415b77f291cbfe096fca7bacc141d08e9ec00783654b79d498b15f"
+  },
+  {
+   "path": "core/assets/assemblix.svg",
+   "feature": "core",
+   "type": "asset",
+   "size": 727,
+   "sha256": "13d594060be1b6779a9a87e330c9c0c9809f8640b045e962ded636e494767968"
+  }
+ ]
+}
