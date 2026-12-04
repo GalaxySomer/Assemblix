@@ -51,23 +51,26 @@ const ZahlenUI = (() => {
   const num = (k, v, w, min, max, label) => '<label class="zv-f">' + label + ' <input type="number" data-k="' + k + '" value="' + esc(v) + '" min="' + min + '" max="' + max + '" style="width:' + w + 'px"></label>';
   const chk = (k, v, label) => '<label class="zv-c"><input type="checkbox" data-k="' + k + '"' + (v ? " checked" : "") + "> " + label + "</label>";
   const SUBN = b => String(b).split("").map(d => "₀₁₂₃₄₅₆₇₈₉"[d]).join("");
-  const TPL = [
-    ["rest", "Umrechnen ins Binärsystem", "Zahl → 2", "Zahl", "Restverfahren: schreib die Zahl, dann Enter – jede weitere Zeile wird vorbereitet"],
-    ["frac", "Nachkomma", "0,375 → 2", "0,375", "Nachkommateil mal Basis: Enter bereitet die nächste Zeile vor"],
-    ["place", "Ins Dezimalsystem", "1011_2 → 10", "1011", "Stellenwerte: Enter schreibt Ziffer·Basis^Stelle hin, du rechnest aus"],
-    ["calc", "Rechnen", "1011_2 + 110_2 = ", "", "Schriftlich rechnen: Ergebnis hinter das = schreiben"],
-    ["zk", "Zweierkomplement", "11110111_zk = ", "", "_zk heißt Zweierkomplement, die Breite ist die Anzahl der Stellen"]
-  ];
-  const HELP = "So schreibst du: <code>1011_2</code> oder <code>1011₂</code> (Basis), <code>0xC8</code> / <code>$C8</code> (Hex), <code>11110111_zk</code> (Zweierkomplement). " +
+  const HELP = "Oben eine Aufgabe eintragen (z. B. <code>ieee32 -6,625</code>), dann begleite ich dich Schritt für Schritt. Ohne Aufgabe rechnest du frei. So schreibst du: <code>1011_2</code> oder <code>1011₂</code> (Basis), <code>0xC8</code> / <code>$C8</code> (Hex), <code>11110111_zk</code> (Zweierkomplement). " +
     "Rechnen: <code>1011_2 + 110_2 = 10001_2</code>. Umrechnen: <code>200 → 2 = 11001000</code>. Restverfahren: <code>200 : 2 = 100 R 0</code>. Nach einer richtigen Zeile bereitet Enter die nächste vor.";
   const revealed = new WeakMap();   // Rechenblatt → Text der aufgedeckten Zeilen (nur in dieser Sitzung)
+  // Hilfeleiste: berühmte Verfahren und Standardformate mit ihrem Kurzbefehl
+  function verfList() {
+    const groups = [];
+    Verfahren.LIST.forEach(([g, name, ex, sel]) => { let G = groups.find(x => x.g === g); if (!G) groups.push(G = { g, h: [] }); G.h.push('<button class="zw-vi" data-task="' + esc(ex) + '" data-sel="' + esc(sel) + '"><span>' + esc(name) + "</span><code>" + esc(ex) + "</code></button>"); });
+    return '<details class="zw-verf"><summary class="btn xs">📚 Verfahren &amp; Formate</summary><div class="zw-vlist">' +
+      groups.map(G => '<div class="zw-vg"><b>' + esc(G.g) + "</b>" + G.h.join("") + "</div>").join("") +
+      '<p class="zw-vhelp">Kurzbefehle: <code>ieee16</code> <code>ieee32</code> <code>ieee64</code> (auch float, double, half) · <code>zk8</code> <code>ek8</code> <code>vb8</code> (Zahl = Bitbreite) · <code>exzess127</code> · <code>bcd</code> · <code>gray</code> · <code>ascii</code> · <code>horner</code> · <code>x → 2</code> (auch „in“, „nach“, bin/okt/dez/hex). ' +
+      "Bitmuster statt Zahl (z. B. <code>zk8 11110111</code>, <code>ieee32 0xC0D40000</code>) rechnet zurück ins Dezimalsystem.</p></div></details>";
+  }
   function controls(it) {
-    if (it.type === "work") return '<div class="zw-bar" title="">' +
+    if (it.type === "work") return '<div class="zw-task"><span class="zw-tl">Aufgabe</span><input class="zw-taskin" data-k="task" value="' + esc(it.task || "") + '" spellcheck="false" autocomplete="off" placeholder="Was willst du rechnen? z. B. ieee32 -6,625 · zk8 -9 · 200 → 2 · bcd 47 (leer = frei rechnen)">' + verfList() + "</div>" +
+      '<div class="zw-plan"></div>' +
+      '<div class="zw-bar" title="">' +
       '<span class="zw-g">Basis</span>' + [2, 8, 10, 16].map(b => '<button class="btn xs zw-b" data-ins="_' + b + '" title="Basis ' + b + ' an die Zahl hängen">x' + SUBN(b) + "</button>").join("") +
       '<button class="btn xs zw-b" data-ins="_zk" title="Zweierkomplement: die Breite ist die Anzahl der Stellen">ZK</button>' +
-      '<span class="zw-sep"></span><span class="zw-g">Vorlage</span>' + TPL.map(t => '<button class="btn xs" data-tpl="' + t[0] + '" title="' + esc(t[4]) + '">' + t[1] + "</button>").join("") +
       "</div>" +
-      '<div class="zw-ed"><textarea class="zw-ta" data-k="text" wrap="off" spellcheck="false" autocomplete="off" placeholder="Hier selbst rechnen, eine Rechnung pro Zeile, z. B.&#10;200 → 2&#10;1011_2 + 110_2 = 10001_2">' + esc(it.text) + '</textarea><div class="zw-gut" aria-live="polite"></div></div>' +
+      '<div class="zw-ed"><textarea class="zw-ta" data-k="text" wrap="off" spellcheck="false" autocomplete="off" placeholder="Hier selbst rechnen, eine Zeile pro Schritt, z. B.&#10;200 → 2&#10;1011_2 + 110_2 = 10001_2">' + esc(it.text) + '</textarea><div class="zw-gut" aria-live="polite"></div></div>' +
       '<div class="zw-tip"></div>' +
       '<div class="zw-opt"><label class="zv-f">Zahlen ohne Angabe sind <select data-k="base" data-n>' + opt([[10, "dezimal"], [2, "binär"], [8, "oktal"], [16, "hexadezimal"]], it.base) + "</select></label>" +
       chk("show", it.show, "Lösungen bei Umrechnungen gleich zeigen") + "</div>";
@@ -101,8 +104,13 @@ const ZahlenUI = (() => {
   /* ---------- Rechenblatt: Prüfzeichen und Tipps neben jeder Zeile ---------- */
   function workPaint(c, it) {
     const ta = c.querySelector(".zw-ta"), gut = c.querySelector(".zw-gut");
-    const lines = String(it.text || "").split("\n"), res = Rechenblatt.check(it.text, it.base), open = revealed.get(it) || new Set();
+    const lines = String(it.text || "").split("\n"), res = Rechenblatt.check(it.text, it.base, it.task), open = revealed.get(it) || new Set();
     c._res = res;
+    const P = res.plan, pl = c.querySelector(".zw-plan");
+    pl.hidden = !P;
+    if (P) pl.innerHTML = P.error ? '<span class="zw-perr">⚠ ' + esc(P.error) + "</span>" :
+      '<span class="zw-ptitle">' + esc(P.title) + '</span><span class="zw-dots">' + P.steps.map((st, i) => '<i class="' + (P.done.has(i) ? "ok" : i === P.cur ? "cur" : "") + '" title="' + esc((i + 1) + ". " + st.label.replace(/[:=]\s*$/, "")) + '"></i>').join("") + "</span>" +
+      '<span class="zw-pn">' + (P.finished ? "✓ gelöst" : P.done.size + "/" + P.steps.length) + "</span>";
     gut.innerHTML = lines.map((l, i) => {
       const r = res[i] || {}, sol = r.sol ? esc(r.sol) : "", shown = open.has(l.trim()) || (r.st === "info" && it.show);
       const btn = sol && !shown ? '<button class="zw-sol" data-l="' + i + '" title="Lösung dieser Zeile zeigen">💡</button>' : "";
@@ -119,13 +127,15 @@ const ZahlenUI = (() => {
   // Hinweis zur Zeile, in der der Cursor steht
   function tipPaint(c, it) {
     const ta = c.querySelector(".zw-ta"), tip = c.querySelector(".zw-tip"); if (!ta || !tip) return;
-    const idx = ta.value.slice(0, ta.selectionStart).split("\n").length - 1, r = (c._res || [])[idx] || {};
+    const idx = ta.value.slice(0, ta.selectionStart).split("\n").length - 1, r = (c._res || [])[idx] || {}, P = c._res && c._res.plan;
     const open = (revealed.get(it) || new Set()).has((ta.value.split("\n")[idx] || "").trim()), cont = Rechenblatt.continuation(r);
     let h = "";
     if (r.st === "bad" || r.st === "err") h = "<b>Zeile " + (idx + 1) + ":</b> " + esc(r.msg) + (r.sol ? (open ? " Lösung: <b>" + esc(r.sol) + "</b>" : ' <button class="btn xs" data-l="' + idx + '">💡 Lösung zeigen</button>') : "");
     else if (r.st === "ok") h = "<b>Zeile " + (idx + 1) + ":</b> " + esc(r.msg) + (cont ? ' · <span class="muted">Enter schreibt „' + esc(cont.trim()) + "“</span>" : "");
-    else if (r.st === "info") h = (r.msg ? esc(r.msg) + " " : "") + (r.sol ? (open || it.show ? "Lösung: <b>" + esc(r.sol) + "</b>" : '<button class="btn xs" data-l="' + idx + '">💡 Lösung zeigen</button>') : "");
-    else h = HELP;
+    else if (r.st === "info") h = (r.step != null ? "<b>Schritt " + esc(r.msg.replace(/:.*/, "")) + ":</b> " + esc(r.msg.replace(/^[^:]*:\s*/, "")) + " " : r.msg ? esc(r.msg) + " " : "") + (r.sol ? (open || (it.show && r.step == null) ? "Lösung: <b>" + esc(r.sol) + "</b>" : '<button class="btn xs" data-l="' + idx + '">💡 Lösung zeigen</button>') : "");
+    else if (P && P.steps && !P.finished) { const st = P.steps[P.cur]; h = "<b>Nächster Schritt (" + (P.cur + 1) + "/" + P.steps.length + "):</b> <code>" + esc(st.label) + "</code> " + esc(st.help) + ' <button class="btn xs" data-addstep="' + P.cur + '">Schritt einfügen</button>'; }
+    else if (!P || P.error) h = HELP;
+    if (P && P.finished && r.st !== "bad" && r.st !== "err") h = '<span class="zw-fin">🎉 Gelöst! Ergebnis: <b>' + esc(P.result) + "</b></span> " + '<button class="btn xs primary" data-newcalc>＋ Neue Rechnung</button>';
     tip.innerHTML = h;
   }
   function insert(ta, s, selFrom, selLen) {
@@ -135,17 +145,55 @@ const ZahlenUI = (() => {
     if (selFrom != null) ta.setSelectionRange(at + selFrom, at + selFrom + (selLen || 0));
   }
   function workKey(e) {
-    const ta = e.target; if (!ta.classList || !ta.classList.contains("zw-ta")) return;
+    const ta = e.target;
+    if (ta.classList && ta.classList.contains("zw-taskin") && e.key === "Enter") {
+      e.preventDefault();
+      const c = ta.closest(".zv-card"), it = cur && cur.zahlen && cur.zahlen.items[+c.dataset.i];
+      if (it) { it.task = ta.value; prefill(c, it, true); if (document.activeElement === ta) c.querySelector(".zw-ta").focus(); }
+      return;
+    }
+    if (!ta.classList || !ta.classList.contains("zw-ta")) return;
     const c = ta.closest(".zv-card"); if (!c) return;
     if (e.key !== "Enter" || e.shiftKey || e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
     const v = ta.value, idx = v.slice(0, ta.selectionStart).split("\n").length - 1;
     const it = cur && cur.zahlen && cur.zahlen.items[+c.dataset.i]; if (!it) return;
-    it.text = v; const res = Rechenblatt.check(v, it.base), cont = Rechenblatt.continuation(res[idx]);
+    it.text = v; const res = Rechenblatt.check(v, it.base, it.task), cont = Rechenblatt.continuation(res[idx]);
     if (!cont) return;
     e.preventDefault();
     let end = v.indexOf("\n", ta.selectionStart); if (end < 0) end = v.length;
     ta.setSelectionRange(end, end);
     insert(ta, "\n" + cont);
+  }
+  // Aufgabe setzen: Text im Aufgabenfeld, Zahl markiert zum Überschreiben
+  function setTask(c, it, task, sel) {
+    const inp = c.querySelector(".zw-taskin");
+    it.task = task; inp.value = task;
+    workPaint(c, it); commit(cur);
+    inp.focus();
+    const k = sel ? task.lastIndexOf(sel) : -1;
+    if (k >= 0) inp.setSelectionRange(k, k + sel.length); else inp.select();
+  }
+  // Aufgabe fertig eingegeben (Enter oder Feld verlassen): ersten Schritt vorschreiben
+  function prefill(c, it, focus) {
+    const P = Rechenblatt.check("", it.base, it.task).plan;
+    if (!P || !P.steps) return;
+    const ta = c.querySelector(".zw-ta"), t = String(it.text || "").trim();
+    if (t && t !== c._prefill) return;
+    const first = P.steps[0].label + " ";
+    c._prefill = first.trim();
+    it.text = first; ta.value = first; workPaint(c, it); commit(cur);
+    if (focus) { ta.focus(); ta.setSelectionRange(first.length, first.length); tipPaint(c, it); }
+  }
+  // neue Rechnung als eigenes Rechenblatt direkt darunter
+  function newCalc(i, task, sel) {
+    const items = cur.zahlen.items, base = items[i] ? items[i].base : 10;
+    items.splice(i + 1, 0, Object.assign(ZahlenDoc.fresh("work"), { task: task || "", base }));
+    commit(cur); paint();
+    const nc = view.querySelector('.zv-card[data-i="' + (i + 1) + '"]'); if (!nc) return;
+    nc.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    const inp = nc.querySelector(".zw-taskin"); inp.focus();
+    const k = sel ? String(task).lastIndexOf(sel) : -1;
+    if (k >= 0) inp.setSelectionRange(k, k + sel.length);
   }
   function workClick(e, c, it) {
     const ta = c.querySelector(".zw-ta");
@@ -159,16 +207,24 @@ const ZahlenUI = (() => {
       if (/_(\d{1,2}|zk)$/i.test(v.slice(0, p))) { toast("Diese Zahl hat schon eine Basis."); return true; }
       insert(ta, ins.dataset.ins); return true;
     }
-    const tp = e.target.closest("[data-tpl]");
-    if (tp) {
-      const t = TPL.find(x => x[0] === tp.dataset.tpl), v = ta.value;
-      let end = document.activeElement === ta ? ta.selectionEnd : ta._sel != null ? Math.min(ta._sel, v.length) : v.length; end = v.indexOf("\n", end); if (end < 0) end = v.length;
-      ta.focus(); ta.setSelectionRange(end, end);
-      const lineStart = v.lastIndexOf("\n", end - 1) + 1, pre = v.slice(lineStart, end).trim() ? "\n" : "";
-      const k = t[3] ? t[2].indexOf(t[3]) : -1;
-      insert(ta, pre + t[2], k >= 0 ? pre.length + k : pre.length + t[2].length, k >= 0 ? t[3].length : 0);
+    const vt = e.target.closest("[data-task]");
+    if (vt) {
+      e.target.closest("details").open = false;
+      if (String(it.task || "").trim() && String(it.text || "").trim()) newCalc(+c.dataset.i, vt.dataset.task, vt.dataset.sel);
+      else setTask(c, it, vt.dataset.task, vt.dataset.sel);
       return true;
     }
+    const as = e.target.closest("[data-addstep]");
+    if (as) {
+      const P = c._res && c._res.plan, st = P && P.steps && P.steps[+as.dataset.addstep]; if (!st) return true;
+      const v = ta.value; let p = ta._sel != null ? Math.min(ta._sel, v.length) : v.length;
+      let end = v.indexOf("\n", p); if (end < 0) end = v.length;
+      const ls = v.lastIndexOf("\n", end - 1) + 1, empty = !v.slice(ls, end).trim();
+      ta.focus(); ta.setSelectionRange(empty ? ls : end, end);
+      insert(ta, (empty ? "" : "\n") + st.label + " ");
+      return true;
+    }
+    if (e.target.closest("[data-newcalc]")) { newCalc(+c.dataset.i, "", ""); return true; }
     return false;
   }
 
@@ -291,11 +347,15 @@ const ZahlenUI = (() => {
 
   build();
   view.addEventListener("input", onInput);
-  view.addEventListener("change", e => { if (e.target.tagName === "SELECT" || e.target.type === "checkbox") return; onInput(e); });
+  view.addEventListener("change", e => {
+    if (e.target.tagName === "SELECT" || e.target.type === "checkbox") return;
+    onInput(e);
+    if (e.target.classList.contains("zw-taskin")) { const c = e.target.closest(".zv-card"), it = cur && cur.zahlen && cur.zahlen.items[+c.dataset.i]; if (it) prefill(c, it, false); }
+  });
   view.addEventListener("click", onClick);
   view.addEventListener("keydown", workKey);
   // Toolbar-Knöpfe sollen dem Textfeld den Fokus nicht wegnehmen
-  view.addEventListener("mousedown", e => { if (e.target.closest(".zw-bar button, .zw-sol, .zw-tip button")) e.preventDefault(); });
+  view.addEventListener("mousedown", e => { if (e.target.closest(".zw-bar button, .zw-sol, .zw-tip button, .zw-vi")) e.preventDefault(); });
   const caret = e => { const ta = e.target; if (!ta.classList || !ta.classList.contains("zw-ta")) return; ta._sel = ta.selectionEnd; const c = ta.closest(".zv-card"), it = cur && cur.zahlen && c && cur.zahlen.items[+c.dataset.i]; if (it) tipPaint(c, it); };
   ["keyup", "click", "focusin", "select"].forEach(t => view.addEventListener(t, caret));
   quick();
