@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "app": "Assemblix",
- "version": "1.0.2",
+ "version": "1.0.3",
  "date": "2026-12-04",
  "repo": "GalaxySomer/Assemblix",
  "branch": "main",
@@ -99,9 +99,9 @@
    "desc": "Eigene Zahlensystem-Dateien (.zahlen): Zahlen umrechnen mit Rechenweg, schriftlich rechnen in Binär, Oktal und Hex, Zweierkomplement, Zahlentabellen und Notizen. Dazu ein schneller Umrechner mit Bit-Ansicht. Skriva zeigt solche Dateien als Block in der Mitschrift und bearbeitet sie hier.",
    "deps": [],
    "required": false,
-   "version": "1.0.0",
-   "size": 56914,
-   "hash": "17f3f9e432d6945827eb8aedae767d959ae5f36ec190a7656501e4b7057ae2ba"
+   "version": "1.0.1",
+   "size": 85830,
+   "hash": "bafb0530281234905a675e606d554a556cf06a9f3f1ed0e8e4e2401a91934252"
   }
  ],
  "files": [
@@ -130,8 +130,8 @@
    "path": "features/zahlen/css/600-zahlen.css",
    "feature": "zahlen",
    "type": "css",
-   "size": 6903,
-   "sha256": "4281e734da2653b05a9c515c547eb4095ac615e15db8c108c0db6620936e12f0"
+   "size": 9639,
+   "sha256": "d9db544303292cca7a65f02f23edbd3f39feee0eee4ff9d65b602b17e833b85c"
   },
   {
    "path": "features/arduino/css/700-arduino.css",
@@ -205,11 +205,18 @@
    "sha256": "6cc38c27ac83b48097567221df8bda88ad61b34c57a7cf75f5ae74fe7351f9f5"
   },
   {
+   "path": "features/zahlen/js/262-rechenblatt.js",
+   "feature": "zahlen",
+   "type": "js",
+   "size": 16452,
+   "sha256": "035366bb481c627df27efe09b2517bb8f9c26da71e01eba3208561da039f39ed"
+  },
+  {
    "path": "features/zahlen/js/265-zahlen-dok.js",
    "feature": "zahlen",
    "type": "js",
-   "size": 8671,
-   "sha256": "879061cb1b7b0491db223cf3c96209b529a4663d355d761988d43712de516534"
+   "size": 9753,
+   "sha256": "a56d5a4f6a98c991fb26ddcb3948cb7e1399ae2acaa4399896ee5872e39d2b07"
   },
   {
    "path": "core/js/300-editor.js",
@@ -306,8 +313,8 @@
    "path": "features/zahlen/js/600-zahlen.js",
    "feature": "zahlen",
    "type": "js",
-   "size": 15686,
-   "sha256": "43b88cd248bfeb70b756553a11e746f0e2e6023451d3b73e0b6beabb5d90be0a"
+   "size": 24332,
+   "sha256": "807c0393fb55e3ba5911d2bbda4f8f8787cfddcd177004448a85902d2f2b5f0a"
   },
   {
    "path": "core/js/650-befehle.js",
