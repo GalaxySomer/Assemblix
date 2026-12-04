@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "app": "Assemblix",
- "version": "1.0.3",
+ "version": "1.0.4",
  "date": "2026-12-04",
  "repo": "GalaxySomer/Assemblix",
  "branch": "main",
@@ -99,9 +99,9 @@
    "desc": "Eigene Zahlensystem-Dateien (.zahlen): Zahlen umrechnen mit Rechenweg, schriftlich rechnen in Binär, Oktal und Hex, Zweierkomplement, Zahlentabellen und Notizen. Dazu ein schneller Umrechner mit Bit-Ansicht. Skriva zeigt solche Dateien als Block in der Mitschrift und bearbeitet sie hier.",
    "deps": [],
    "required": false,
-   "version": "1.0.1",
-   "size": 85830,
-   "hash": "bafb0530281234905a675e606d554a556cf06a9f3f1ed0e8e4e2401a91934252"
+   "version": "1.0.2",
+   "size": 128407,
+   "hash": "a021a1584a658e00b107248e59c41ba4186240e002fb70f5e719385e7873e7ac"
   }
  ],
  "files": [
@@ -130,8 +130,8 @@
    "path": "features/zahlen/css/600-zahlen.css",
    "feature": "zahlen",
    "type": "css",
-   "size": 9639,
-   "sha256": "d9db544303292cca7a65f02f23edbd3f39feee0eee4ff9d65b602b17e833b85c"
+   "size": 12552,
+   "sha256": "b07f9427870593320cc2ba3791acb315773a481f57d122d39796223ee915a6ac"
   },
   {
    "path": "features/arduino/css/700-arduino.css",
@@ -208,15 +208,22 @@
    "path": "features/zahlen/js/262-rechenblatt.js",
    "feature": "zahlen",
    "type": "js",
-   "size": 16452,
-   "sha256": "035366bb481c627df27efe09b2517bb8f9c26da71e01eba3208561da039f39ed"
+   "size": 17509,
+   "sha256": "732f49d0cf5069600adc2520ae07b6293a9601b771a8fd345f62be882c43e423"
+  },
+  {
+   "path": "features/zahlen/js/263-verfahren.js",
+   "feature": "zahlen",
+   "type": "js",
+   "size": 33527,
+   "sha256": "37e5c6cb7c0e9320e028f7b5cf154bfae17fec1bb94d36df92923cd6a8208833"
   },
   {
    "path": "features/zahlen/js/265-zahlen-dok.js",
    "feature": "zahlen",
    "type": "js",
-   "size": 9753,
-   "sha256": "a56d5a4f6a98c991fb26ddcb3948cb7e1399ae2acaa4399896ee5872e39d2b07"
+   "size": 10257,
+   "sha256": "8fa20d5fa7f1007ca16f78e5e1143360b2c1bfd6d7bd631ff7f4f166030f4b68"
   },
   {
    "path": "core/js/300-editor.js",
@@ -313,8 +320,8 @@
    "path": "features/zahlen/js/600-zahlen.js",
    "feature": "zahlen",
    "type": "js",
-   "size": 24332,
-   "sha256": "807c0393fb55e3ba5911d2bbda4f8f8787cfddcd177004448a85902d2f2b5f0a"
+   "size": 28908,
+   "sha256": "53534450b531e662a2ec104d7f22e27278c9596a5d076f9d647af6102b34bba5"
   },
   {
    "path": "core/js/650-befehle.js",
