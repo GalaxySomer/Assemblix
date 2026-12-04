@@ -145,12 +145,13 @@ const Files = {
     setTimeout(() => document.addEventListener("mousedown", function h(ev) { if (!m.contains(ev.target)) { m.remove(); document.removeEventListener("mousedown", h); } }), 0);
   }
 };
-$("tree").addEventListener("click", e => {
+$("tree").addEventListener("click", async e => {
   const b = e.target.closest(".ti"); if (!b) return;
   const k = b.dataset.k; Files.sel = k;
   if (b.dataset.d === "1") Files.toggle(k);
   else {
     const p = k.split("/"), ext = extOf(k);
+    if (await OpenWith.send(p)) return;   // gehört zu einer anderen App (z. B. Mitschrift → Skriva)
     if (TEXT_EXT.has(ext)) Tabs.openFile(p);
     else if (ext === "skriva" || ext === "mitschrift") toast("Das ist eine Mitschrift – öffne sie in Skriva.");
     else { HubFs.reveal(p); }
