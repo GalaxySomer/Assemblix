@@ -23,6 +23,12 @@
       "icon": "⚡",
       "deps": ["schaltung"],
       "desc": "Scan: findet einen angeschlossenen Arduino, erkennt LEDs, Taster und Potis an den Pins und öffnet sie als Schaltung. Programme auf den Arduino laden (avrdude) und mit dem seriellen Monitor mitlesen."
+    },
+    {
+      "id": "zahlen",
+      "name": "Zahlensysteme",
+      "icon": "🔢",
+      "desc": "Eigene Zahlensystem-Dateien (.zahlen): Zahlen umrechnen mit Rechenweg, schriftlich rechnen in Binär, Oktal und Hex, Zweierkomplement, Zahlentabellen und Notizen. Dazu ein schneller Umrechner mit Bit-Ansicht. Skriva zeigt solche Dateien als Block in der Mitschrift und bearbeitet sie hier."
     }
   ],
   "settings": [

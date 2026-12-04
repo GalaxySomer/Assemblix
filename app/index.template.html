@@ -66,6 +66,7 @@
       <div class="wl-acts">
         <button class="wl-card" id="wlNew"><b>＋</b><span><strong>Neue Datei</strong><small>Strg+N · mit Grundgerüst</small></span></button>
         <button class="wl-card" id="wlExamples"><b>✨</b><span><strong>Beispiel öffnen</strong><small>LED, Taster, Timer, Seriell …</small></span></button>
+        <button class="wl-card" id="wlZahlen" data-feature="zahlen"><b>🔢</b><span><strong>Zahlensysteme</strong><small>Umrechnen, Rechnen, Zahlentabellen</small></span></button>
         <button class="wl-card" id="wlScan" data-feature="arduino"><b>⚡</b><span><strong>Arduino scannen</strong><small>Board und Bauteile erkennen</small></span></button>
       </div>
       <h2 class="sec" id="recentHead" hidden>Zuletzt geöffnet</h2>
@@ -98,6 +99,7 @@
     <button data-b="dis">Disassembly</button>
     <button data-b="ser">Seriell</button>
     <button data-b="ard" data-feature="arduino">⚡ Arduino</button>
+    <button data-b="zahl" data-feature="zahlen" title="Zahlensysteme: schnell umrechnen, Bits ansehen und umschalten">🔢 Zahlen</button>
   </div>
   <div class="ad-msg" hidden></div>
   <div class="b-body">
@@ -109,6 +111,7 @@
     <div class="b-pane" data-b="ser" hidden><div class="ad-serhead small"><span class="ad-baud"></span><span class="spacer"></span><button class="btn sm ad-serclr" title="Ausgabe leeren">Leeren</button></div><pre class="ad-ser"></pre>
       <div class="ad-serin"><input placeholder="An den simulierten Arduino senden (Enter) …" spellcheck="false"><label class="small"><input type="checkbox" checked> \n anhängen</label></div></div>
     <div class="b-pane" data-b="ard" id="tabArd" data-feature="arduino" hidden></div>
+    <div class="b-pane" data-b="zahl" id="tabZahl" data-feature="zahlen" hidden></div>
   </div>
 </aside>
 

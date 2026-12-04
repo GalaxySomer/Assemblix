@@ -145,6 +145,7 @@ const Tabs = {
   make(o) {
     const tab = Object.assign({ id: ++this.seq, dirty: false, mtime: 0, circ: null }, o);
     if (!AvrLang.isAsm(tab.name) && tab.kind === "file") tab.lang = "text";
+    if (typeof ZahlenUI !== "undefined") ZahlenUI.prep(tab, o);   // .zahlen-Datei oder Zahlensystem-Block aus Skriva
     tab.state = Ed.state(tab, o.text || "", o.bps);
     tab.saved = tab.state.doc;
     delete tab.text; delete tab.bps;
@@ -194,7 +195,8 @@ const Tabs = {
     Lint.soon(0);
     if (typeof CircuitEd !== "undefined") CircuitEd.follow(tab.el);
     AvrDebug.tabShown(tab.el);
-    setTimeout(() => Ed.view.focus(), 0);
+    if (typeof ZahlenUI !== "undefined") ZahlenUI.shown(tab);
+    if (!tab.zahlen) setTimeout(() => Ed.view.focus(), 0);
   },
   async close(tab) {
     if (tab.dirty && tab.kind !== "link") {
@@ -210,7 +212,7 @@ const Tabs = {
       this.cur = null;
       const next = this.list[i] || this.list[i - 1];
       if (next) this.show(next);
-      else { Ed.view.dom.hidden = true; this.render(); Files.render(); App.syncWelcome(); App.status(); if (typeof Link !== "undefined") Link.banner(); if (typeof CircuitEd !== "undefined") CircuitEd.follow(null); Lint.soon(0); }
+      else { Ed.view.dom.hidden = true; if (typeof ZahlenUI !== "undefined") ZahlenUI.shown(null); this.render(); Files.render(); App.syncWelcome(); App.status(); if (typeof Link !== "undefined") Link.banner(); if (typeof CircuitEd !== "undefined") CircuitEd.follow(null); Lint.soon(0); }
     } else this.render();
   },
   closeFiles() { for (const t of [...this.list]) if (t.kind === "file") { t.dirty = false; this.close(t); } },
@@ -235,11 +237,12 @@ const Tabs = {
   },
   async saveAs(tab = this.cur, dir) {
     if (!tab) return false;
-    if (!HubFs) { download(tab.name.replace(/\.[^.]+$/, "") + ".asm", this.text(tab)); return true; }
+    const ext = tab.zahlen ? ".zahlen" : ".asm";
+    if (!HubFs) { download(tab.name.replace(/\.[^.]+$/, "") + ext, this.text(tab)); return true; }
     if (!Files.root) { await Files.pick(); if (!Files.root) return false; }
-    const v = await ask("Als Datei speichern", [{ label: "Dateiname im Ordner " + Files.root.name, value: tab.kind === "file" ? tab.name : cleanName(tab.name.replace(/\s+/g, "_")).replace(/\.asm$/i, "") + ".asm" }], "Speichern");
+    const v = await ask("Als Datei speichern", [{ label: "Dateiname im Ordner " + Files.root.name, value: tab.kind === "file" ? tab.name : cleanName(tab.name.replace(/\s+/g, "_")).replace(/\.(asm|zahlen)$/i, "") + ext }], "Speichern");
     if (!v || !cleanName(v[0])) return false;
-    let name = cleanName(v[0]); if (!name.includes(".")) name += ".asm";
+    let name = cleanName(v[0]); if (!name.includes(".")) name += ext;
     const parts = [...(dir || Files.dirOf(Files.sel)), name];
     if (await Files.exists(parts) && !await confirmDlg("Ersetzen?", "„" + name + "“ gibt es schon. Ersetzen?", "Ersetzen", true)) return false;
     const text = this.text(tab);

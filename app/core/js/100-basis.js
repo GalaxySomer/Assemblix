@@ -50,8 +50,8 @@ const confirmDlg = (title, text, ok, danger) => ask(title, [], ok || "OK", { tex
 /* Dateinamen */
 const extOf = n => (/\.([^.\/]+)$/.exec(n) || [])[1] ? /\.([^.\/]+)$/.exec(n)[1].toLowerCase() : "";
 const ASM_EXT = new Set(["asm", "s", "inc"]);
-const TEXT_EXT = new Set(["asm", "s", "inc", "txt", "md", "hex", "lss", "map", "csv", "json", "log", "ini", "cfg"]);
-const ICON = { asm: "⚙", s: "⚙", inc: "🧩", hex: "🔢", py: "🐍", pyw: "🐍", txt: "📄", csv: "📊", tsv: "📊", json: "🧾", md: "📝", png: "🖼", jpg: "🖼", jpeg: "🖼", gif: "🖼", svg: "🖼", pdf: "📕", mitschrift: "📒", skriva: "📒", xlsx: "📊", docx: "📃" };
+const TEXT_EXT = new Set(["asm", "s", "inc", "zahlen", "txt", "md", "hex", "lss", "map", "csv", "json", "log", "ini", "cfg"]);
+const ICON = { zahlen: "🔢", asm: "⚙", s: "⚙", inc: "🧩", hex: "🔢", py: "🐍", pyw: "🐍", txt: "📄", csv: "📊", tsv: "📊", json: "🧾", md: "📝", png: "🖼", jpg: "🖼", jpeg: "🖼", gif: "🖼", svg: "🖼", pdf: "📕", mitschrift: "📒", skriva: "📒", xlsx: "📊", docx: "📃" };
 const iconOf = n => ICON[extOf(n)] || "📄";
 const cleanName = n => String(n || "").trim().replace(/[<>:"|?*\\/\u0000-\u001f]/g, "_").replace(/^\.+/, "");
 // Ablage für Code, der aus Skriva stammt (gleiche Namen wie dort, damit er unverändert läuft)
