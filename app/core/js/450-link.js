@@ -18,7 +18,9 @@ const Link = {
       Object.assign(tab.link, { job: job.id, gone: false, sig: "", note: job.note || tab.link.note });
     }
     if (!tab) {
-      tab = Tabs.make({ kind: "link", name: job.name || "Assembler-Block", text: String(b.src || ""), bps: Array.isArray(b.bps) ? b.bps : [] });
+      const zd = b.type === "zahlen" && typeof ZahlenDoc !== "undefined" ? ZahlenDoc.normalize(b.doc) : null;   // Zahlensystem-Block aus Skriva
+      tab = Tabs.make(zd ? { kind: "link", name: job.name || "Zahlensysteme", text: ZahlenDoc.stringify(zd), zahlen: zd }
+        : { kind: "link", name: job.name || "Assembler-Block", text: String(b.src || ""), bps: Array.isArray(b.bps) ? b.bps : [] });
       tab.link = { job: job.id, source, app, key, note: job.note || "", gone: false, last: String(b.src || ""), stdin: b.stdin || "" };
       // .asm-Datei aus Codia im gemeinsamen Ordner: Schaltung liegt daneben als .schaltung-Datei
       const file = job.data && Array.isArray(job.data.file) ? job.data.file.map(String) : null;
@@ -42,6 +44,7 @@ const Link = {
     tab.link.send();
   },
   block(tab) {
+    if (tab.zahlen) return { type: "zahlen", doc: tab.zahlen };
     const out = { type: "asm", src: Tabs.text(tab), bps: Ed.bpLines(Tabs.stateOf(tab)).sort((a, b) => a - b) };
     if (tab.link.app === "codia") { out.type = "code"; out.lang = "asm"; return out; }
     if (tab.circ && typeof Circuit !== "undefined") out.circuit = Circuit.isEmpty(tab.circ) ? null : tab.circ;
@@ -64,6 +67,12 @@ const Link = {
     const b = u.block || {};
     tab.link.applying = true;
     try {
+      if (tab.zahlen && b.doc && typeof ZahlenDoc !== "undefined") {
+        tab.zahlen = ZahlenDoc.normalize(b.doc);
+        const st = Tabs.stateOf(tab), ch = Ed.replaceAll(st, ZahlenDoc.stringify(tab.zahlen));
+        if (ch) { if (tab === Tabs.cur) Ed.view.dispatch(ch); else tab.state = tab.state.update(ch).state; }
+        ZahlenUI.reload(tab);
+      }
       if (typeof b.src === "string" && b.src !== Tabs.text(tab)) {
         tab.link.last = b.src;
         const st = Tabs.stateOf(tab), ch = Ed.replaceAll(st, b.src);
@@ -90,7 +99,7 @@ const Link = {
     b.className = "ed-banner " + l.app + (l.gone ? " gone" : "");
     b.innerHTML = (l.gone ? "<span><b>Verbindung getrennt</b> · " + esc(l.source) + " hat die Datei nicht mehr offen</span>"
       : '<span>↔ Live mit <b>' + esc(l.source) + "</b>" + (l.note ? " · " + esc(l.note) : "") + "</span>") +
-      (l.app === "skriva" ? '<span class="small">Code, Schaltung und Haltepunkte werden im Block gespeichert</span>' : "") +
+      (l.app === "skriva" ? '<span class="small">' + (tab.zahlen ? "Die ganze Zahlensystem-Datei wird im Block gespeichert" : "Code, Schaltung und Haltepunkte werden im Block gespeichert") + "</span>" : "") +
       '<span class="spacer"></span><button class="btn sm" id="lbSave">Als Datei speichern</button>' + (l.gone ? "" : '<button class="btn sm" id="lbUnlink" title="Verbindung lösen; der Code bleibt hier offen">Lösen</button>');
     $("lbSave").onclick = () => Tabs.saveAs(tab);
     const un = $("lbUnlink");
@@ -100,7 +109,7 @@ const Link = {
     const ts = Tabs.list.filter(t => t.kind === "link");
     $("linkHead").hidden = $("linkList").hidden = !ts.length;
     $("linkList").innerHTML = ts.map(t => '<button class="ti link' + (t === Tabs.cur ? " on" : "") + (t.link.gone ? " gone" : "") + '" data-id="' + t.id + '"><span class="tic">' + (t.link.app === "codia" ? "⌘" : "📒") + '</span><span class="tn"><span>' + esc(t.name) + '</span><span class="li-sub">' +
-      esc(t.link.gone ? "getrennt" : t.link.source + (t.link.note ? " · " + t.link.note : "")) + "</span></span></button>").join("");
+      esc(t.link.gone ? "getrennt" : (t.zahlen ? "Zahlensysteme · " : "") + t.link.source + (t.link.note ? " · " + t.link.note : "")) + "</span></span></button>").join("");
   }
 };
 $("linkList").addEventListener("click", e => { const b = e.target.closest(".ti"); if (b) { const t = Tabs.list.find(x => x.id === +b.dataset.id); if (t) Tabs.show(t); } });

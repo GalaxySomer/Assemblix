@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "app": "Assemblix",
- "version": "1.0.1",
+ "version": "1.0.2",
  "date": "2026-12-04",
  "repo": "GalaxySomer/Assemblix",
  "branch": "main",
@@ -64,9 +64,9 @@
    "icon": "◈",
    "desc": "Editor für AVR-Assembler (ATmega328P, Syntax wie Microchip Studio) mit Farben, Vorschlägen und Erklärungen, Übersetzen mit verständlichen Fehlermeldungen, Simulator mit Debugger (Einzelschritt, Haltepunkte, Register, I/O, Speicher, serielle Ausgabe) und Live-Bearbeitung von Assembler-Blöcken aus Skriva und Codia.",
    "deps": [],
-   "version": "1.0.1",
-   "size": 799728,
-   "hash": "94437c6c0440ac82fbe1bfa944d8ca6851c101057a86b2cd2c2d36d8e2898c68"
+   "version": "1.0.2",
+   "size": 801269,
+   "hash": "0a5685786345003bf49087c34783f2ff4d4c0e958dedb9d868d147dc5512eacc"
   },
   {
    "id": "schaltung",
@@ -91,6 +91,17 @@
    "version": "1.0.0",
    "size": 10678323,
    "hash": "4563a73aa96bede14b8e9c28f5bf5a446e980aaa6f74c2333271b37c882558a6"
+  },
+  {
+   "id": "zahlen",
+   "name": "Zahlensysteme",
+   "icon": "🔢",
+   "desc": "Eigene Zahlensystem-Dateien (.zahlen): Zahlen umrechnen mit Rechenweg, schriftlich rechnen in Binär, Oktal und Hex, Zweierkomplement, Zahlentabellen und Notizen. Dazu ein schneller Umrechner mit Bit-Ansicht. Skriva zeigt solche Dateien als Block in der Mitschrift und bearbeitet sie hier.",
+   "deps": [],
+   "required": false,
+   "version": "1.0.0",
+   "size": 56914,
+   "hash": "17f3f9e432d6945827eb8aedae767d959ae5f36ec190a7656501e4b7057ae2ba"
   }
  ],
  "files": [
@@ -98,8 +109,8 @@
    "path": "index.template.html",
    "feature": "core",
    "type": "template",
-   "size": 8422,
-   "sha256": "c17d423ecc294bd54ac05af16328c05e8c8647b0827893f90cffe6a6ad926334"
+   "size": 8829,
+   "sha256": "dd04f949dbd61631a093bc8b18c0af30d57075a53c945928f87c5b5f44f926a5"
   },
   {
    "path": "core/css/100-assemblix.css",
@@ -114,6 +125,13 @@
    "type": "css",
    "size": 7157,
    "sha256": "1c77c64ef95a6deeed565b6176675631ddbea42a9775fa22e10bd1b47fb18b15"
+  },
+  {
+   "path": "features/zahlen/css/600-zahlen.css",
+   "feature": "zahlen",
+   "type": "css",
+   "size": 6903,
+   "sha256": "4281e734da2653b05a9c515c547eb4095ac615e15db8c108c0db6620936e12f0"
   },
   {
    "path": "features/arduino/css/700-arduino.css",
@@ -148,8 +166,8 @@
    "path": "core/js/100-basis.js",
    "feature": "core",
    "type": "js",
-   "size": 4435,
-   "sha256": "4649b959430da158efed2c6f7957aff34ac63a5cb2b7996cfbc5609c8ace5124"
+   "size": 4461,
+   "sha256": "6836ecdaa5030da095c2785393902dbd57d41e4242d7261324548625ec876319"
   },
   {
    "path": "core/js/110-design.js",
@@ -173,11 +191,32 @@
    "sha256": "3396f04aee3d706225f5d16c245d4fe3eda5321821103b08c241e0faac3ef969"
   },
   {
+   "path": "features/zahlen/js/250-zahlen-grundlagen.js",
+   "feature": "zahlen",
+   "type": "js",
+   "size": 4305,
+   "sha256": "80362b7b982d38e4146a51d5dadae6070330885fd57a5168ae6f5a2c4f10ea8c"
+  },
+  {
+   "path": "features/zahlen/js/255-zahlen-rechnen.js",
+   "feature": "zahlen",
+   "type": "js",
+   "size": 21349,
+   "sha256": "6cc38c27ac83b48097567221df8bda88ad61b34c57a7cf75f5ae74fe7351f9f5"
+  },
+  {
+   "path": "features/zahlen/js/265-zahlen-dok.js",
+   "feature": "zahlen",
+   "type": "js",
+   "size": 8671,
+   "sha256": "879061cb1b7b0491db223cf3c96209b529a4663d355d761988d43712de516534"
+  },
+  {
    "path": "core/js/300-editor.js",
    "feature": "core",
    "type": "js",
-   "size": 18851,
-   "sha256": "bc3f14e703f821aac7f70e0ef1fae4b73dce73991597eb1958ea8227db07cdac"
+   "size": 19156,
+   "sha256": "e013f6e199efe4e7d2febd246cc19c420fca60a0f645ac83017e69a34c0eee32"
   },
   {
    "path": "core/js/360-assembler.js",
@@ -239,8 +278,8 @@
    "path": "core/js/450-link.js",
    "feature": "core",
    "type": "js",
-   "size": 6884,
-   "sha256": "665903518f0e9b8832b5eb4065babf14c9257a9e844811766218f2c42355ee27"
+   "size": 7687,
+   "sha256": "e6d3c4822e40846c591b34998e08f176d8ebc0b10972c31aca756d7d70f2275e"
   },
   {
    "path": "core/js/500-debugger.js",
@@ -262,6 +301,13 @@
    "type": "js",
    "size": 6777,
    "sha256": "e8454f9a6190b3b6dfe0947f7360a73ef078351b56b688127d292303ec962e20"
+  },
+  {
+   "path": "features/zahlen/js/600-zahlen.js",
+   "feature": "zahlen",
+   "type": "js",
+   "size": 15686,
+   "sha256": "43b88cd248bfeb70b756553a11e746f0e2e6023451d3b73e0b6beabb5d90be0a"
   },
   {
    "path": "core/js/650-befehle.js",
