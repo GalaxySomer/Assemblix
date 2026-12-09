@@ -8,7 +8,20 @@ const feat = name => { try { return (0, eval)("typeof " + name) !== "undefined";
 // Brücken zum HUB (nur in der Desktop-Version)
 const Hub = window.hubLink || null;
 const HubFs = window.hubFs || null;
-const HubArd = window.hubArduino || null;
+// Der HUB packt die Antworten schon aus: ports/check/flash/serialOpen liefern den Wert direkt und werfen bei Fehlern.
+// Assemblix rechnet mit { ok, v } bzw. { ok: false, error } – hier einheitlich verpacken.
+const HubArd = (() => {
+  const h = window.hubArduino;
+  if (!h) return null;
+  const wrap = fn => async (...a) => {
+    try { return { ok: true, v: await fn(...a) }; }
+    catch (e) { return { ok: false, error: String((e && e.message) || e || "Unbekannter Fehler").replace(/^Error invoking remote method '[^']*': (Error: )?/, "") }; }
+  };
+  return {
+    ports: wrap(h.ports), check: wrap(h.check), flash: wrap(h.flash), tool: wrap(h.tool), serialOpen: wrap(h.serialOpen),
+    onLog: h.onLog, onSerial: h.onSerial, serialWrite: h.serialWrite, serialClose: h.serialClose
+  };
+})();
 const debounce = (fn, ms) => { let t = 0; const d = (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; d.flush = (...a) => { clearTimeout(t); fn(...a); }; return d; };
 
 let toastT = 0;

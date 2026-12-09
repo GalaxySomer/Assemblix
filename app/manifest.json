@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "app": "Assemblix",
- "version": "1.0.4",
- "date": "2026-12-04",
+ "version": "1.0.5",
+ "date": "2026-12-09",
  "repo": "GalaxySomer/Assemblix",
  "branch": "main",
  "hub": {
@@ -64,9 +64,9 @@
    "icon": "◈",
    "desc": "Editor für AVR-Assembler (ATmega328P, Syntax wie Microchip Studio) mit Farben, Vorschlägen und Erklärungen, Übersetzen mit verständlichen Fehlermeldungen, Simulator mit Debugger (Einzelschritt, Haltepunkte, Register, I/O, Speicher, serielle Ausgabe) und Live-Bearbeitung von Assembler-Blöcken aus Skriva und Codia.",
    "deps": [],
-   "version": "1.0.2",
-   "size": 801269,
-   "hash": "0a5685786345003bf49087c34783f2ff4d4c0e958dedb9d868d147dc5512eacc"
+   "version": "1.0.3",
+   "size": 802021,
+   "hash": "09164b771e1e1d9c01509179b0390d7f4288ffae6f70cc7652a782d4fb822e39"
   },
   {
    "id": "schaltung",
@@ -166,8 +166,8 @@
    "path": "core/js/100-basis.js",
    "feature": "core",
    "type": "js",
-   "size": 4461,
-   "sha256": "6836ecdaa5030da095c2785393902dbd57d41e4242d7261324548625ec876319"
+   "size": 5213,
+   "sha256": "c02ae744bfc350982395003992be5ddf202692b6ae8d9c00ebedff4bfa02cb52"
   },
   {
    "path": "core/js/110-design.js",
