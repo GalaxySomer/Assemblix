@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "app": "Assemblix",
- "version": "1.0.5",
+ "version": "1.0.6",
  "date": "2026-12-09",
  "repo": "GalaxySomer/Assemblix",
  "branch": "main",
@@ -88,9 +88,9 @@
    ],
    "desc": "Scan: findet einen angeschlossenen Arduino, erkennt LEDs, Taster und Potis an den Pins und öffnet sie als Schaltung. Programme auf den Arduino laden (avrdude) und mit dem seriellen Monitor mitlesen.",
    "required": false,
-   "version": "1.0.0",
-   "size": 10678323,
-   "hash": "4563a73aa96bede14b8e9c28f5bf5a446e980aaa6f74c2333271b37c882558a6"
+   "version": "1.0.1",
+   "size": 10679809,
+   "hash": "18b52612302987f17a1ce76003bc14422327b65122c5edcf77b396ab4202cf0d"
   },
   {
    "id": "zahlen",
@@ -334,8 +334,8 @@
    "path": "features/arduino/js/700-arduino.js",
    "feature": "arduino",
    "type": "js",
-   "size": 24958,
-   "sha256": "4b86ea65e131b221b347095565df8f8d9b199bad11b38345a4eacc3dec1baca4"
+   "size": 26444,
+   "sha256": "2c6f34516a84c630069cd31903b0edd9ad8a1cc645b9d01db554ca0ca95dd55d"
   },
   {
    "path": "core/js/900-start.js",

@@ -94,13 +94,37 @@ const Arduino = (() => {
   q(".ar-refresh").onclick = () => refresh();
   chip.onclick = () => { Bench.show("ard"); refresh(); };
 
+  /* avrdude ab 7.x schreibt die Signatur als „1E 95 0F“ und ab 8.x gar nicht mehr, wenn sie zum Chip passt.
+     Der HUB (bis 2.10) erkennt dann kein Board und probiert die nächste Baudrate, die natürlich scheitert.
+     Darum jede Baudrate einzeln prüfen und das Protokoll selbst auswerten. */
+  const CHIPS = { "1e950f": "ATmega328P", "1e9514": "ATmega328", "1e9516": "ATmega328PB", "1e9406": "ATmega168", "1e940b": "ATmega168P", "1e9801": "ATmega2560", "1e9587": "ATmega32U4" };
+  function fromLog(log, port, baud) {
+    const L = String(log || "");
+    const m = /device signature\s*=\s*(?:0x)?\s*([0-9a-f]{2})\s*([0-9a-f]{2})\s*([0-9a-f]{2})/i.exec(L);
+    let sig = m ? (m[1] + m[2] + m[3]).toLowerCase() : "";
+    // keine Signatur, kein Fehler, avrdude fertig: Signatur passte zu -p m328p
+    if (!sig && /done\.\s+Thank you/i.test(L) && !/error|not in sync|not responding|timeout|can'?t open|cannot open/i.test(L)) sig = "1e950f";
+    if (!sig || sig === "ffffff" || sig === "000000") return null;
+    return { ok: true, port, baud, signature: sig, chip: CHIPS[sig] || "unbekannter Chip (0x" + sig + ")", supported: sig === "1e950f" || sig === "1e9514" };
+  }
+  async function readBoard(port) {
+    let last = null;
+    for (const baud of [115200, 57600]) {
+      const r = await A.check({ port, bauds: [baud] });
+      if (!r.ok || r.v.ok) return r;
+      const v = fromLog(r.v.log, port, baud);
+      if (v) return { ok: true, v };
+      last = r;
+    }
+    return last;
+  }
   async function check(quiet) {
     const p = cur();
     if (!p) return null;
     const wasOpen = await closeSerialFor(p.port);
     busy("Board prüfen");
     log("\n— Board prüfen an " + p.port + " —\n");
-    const r = await A.check({ port: p.port });
+    const r = await readBoard(p.port);
     busy("");
     if (!r.ok) { msg(esc(r.error), "err"); reopen(wasOpen); return null; }
     st.info[p.port] = r.v;
