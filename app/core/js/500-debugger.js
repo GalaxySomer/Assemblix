@@ -9,6 +9,12 @@ const AvrDebug = (() => {
   let cur = null;            // { el, src, r, S, bps:Set(Adressen), stale }
   let running = false, until = null, raf = 0, lastFrame = 0, speed = "real", freq = 16e6;
   let snap = null, lastMsg = "", lastUi = 0, memKind = "data";
+  // Anzeige der Register: hex, bin oder dez (wird gemerkt)
+  let regFmt = ["hex", "bin", "dez"].includes(prefs.get("regFmt")) ? prefs.get("regFmt") : "hex";
+  const nib = (v, n) => v.toString(2).padStart(n, "0").replace(/(\d{4})(?=\d)/g, "$1 ");
+  const f8 = v => regFmt === "bin" ? nib(v, 8) : regFmt === "dez" ? String(v) : h2(v);
+  const f16 = v => regFmt === "bin" ? nib(v, 16) : regFmt === "dez" ? String(v) : h4(v);
+  const inVal = (v, n) => regFmt === "bin" ? "0b" + v.toString(2).padStart(n <= 8 ? 8 : 16, "0") : regFmt === "dez" ? String(v) : "0x" + v.toString(16).toUpperCase();
   const view = "dis";
   const side = () => Bench.cur;
   // andere Ansichten (z. B. die Schaltung) hängen sich hier an: load, frame, state, reset, unload
@@ -290,7 +296,7 @@ const AvrDebug = (() => {
     span.onclick = () => {
       if (running) return;
       const inp = document.createElement("input");
-      inp.className = "ad-inp"; inp.value = "0x" + get().toString(16).toUpperCase(); inp.spellcheck = false;
+      inp.className = "ad-inp" + (regFmt === "bin" && span.dataset.fmt ? " bin" : ""); inp.value = span.dataset.fmt ? inVal(get(), bitsN) : "0x" + get().toString(16).toUpperCase(); inp.spellcheck = false;
       span.replaceWith(inp); inp.focus(); inp.select();
       let done = false;
       const fin = ok => {
@@ -322,13 +328,16 @@ const AvrDebug = (() => {
 <tr><th>Taktzähler</th><td data-k="cyc"></td></tr>
 <tr><th>Frequenz</th><td data-k="freq"></td></tr>
 <tr><th>Stoppuhr</th><td data-k="sw"></td></tr></table>
-<div class="ad-sh">Register</div><div class="ad-regs"></div>`;
+<div class="ad-sh ad-regh">Register <span class="ad-fmt" role="group" aria-label="Zahlen anzeigen als">` +
+        [["hex", "HEX", "Hexadezimal (0x2A)"], ["bin", "BIN", "Binär (0010 1010)"], ["dez", "DEZ", "Dezimal (42)"]].map(([k, t, ti]) => '<button type="button" data-fmt-k="' + k + '" title="' + ti + '">' + t + "</button>").join("") +
+        `</span></div><div class="ad-regs"></div>`;
       const regs = pane.querySelector(".ad-regs");
+      pane.querySelectorAll("[data-fmt-k]").forEach(btn => btn.onclick = () => { regFmt = btn.dataset.fmtK; prefs.set("regFmt", regFmt); renderCpu(false); });
       for (let i = 0; i < 32; i++) {
         const c = document.createElement("div"); c.className = "ad-reg";
         c.innerHTML = "<span>R" + String(i).padStart(2, "0") + '</span><b data-r="' + i + '"></b>';
         regs.appendChild(c);
-        const b = c.querySelector("b"); b.title = "r" + i;
+        const b = c.querySelector("b"); b.title = "r" + i; b.dataset.fmt = "1";
         editVal(b, 8, () => S.cpu.data[i], v => { S.cpu.data[i] = v; });
       }
       const sregTd = pane.querySelector('[data-k="sreg"]');
@@ -336,6 +345,7 @@ const AvrDebug = (() => {
       sregTd.querySelectorAll("input").forEach(inp => inp.onchange = () => { if (running) return; const bit = +inp.dataset.f; S.cpu.data[0x5F] ^= 1 << bit; renderCpu(false); });
       editVal(pane.querySelector('[data-k="pc"]'), 14, () => S.cpu.pc, v => { S.cpu.pc = v; });
       editVal(pane.querySelector('[data-k="sp"]'), 16, () => S.cpu.SP, v => { S.cpu.SP = v; });
+      ["x", "y", "z", "sregv"].forEach(k => pane.querySelector('[data-k="' + k + '"]').dataset.fmt = "1");
       [["x", 26], ["y", 28], ["z", 30]].forEach(([k, i]) => editVal(pane.querySelector('[data-k="' + k + '"]'), 16, () => d[i] | d[i + 1] << 8, v => { d[i] = v & 0xFF; d[i + 1] = v >> 8; }));
       pane.querySelector('[data-k="sw"]').onclick = () => { S.stopwatch = S.cpu.cycles; renderAll(); };
       pane.querySelector('[data-k="sw"]').title = "Klicken setzt die Stoppuhr auf 0";
@@ -343,15 +353,17 @@ const AvrDebug = (() => {
     const set = (k, t, ch) => { const x = pane.querySelector('[data-k="' + k + '"]'); if (x && x.textContent !== t) x.textContent = t; if (x) x.classList.toggle("chg", !!ch); };
     set("pc", h4(S.cpu.pc) + " (Byte " + h4(S.cpu.pc * 2) + ")");
     set("sp", h4(S.cpu.SP), changed(0x5D, d[0x5D]) || changed(0x5E, d[0x5E]));
-    set("x", h4(d[26] | d[27] << 8), changed(26, d[26]) || changed(27, d[27]));
-    set("y", h4(d[28] | d[29] << 8), changed(28, d[28]) || changed(29, d[29]));
-    set("z", h4(d[30] | d[31] << 8), changed(30, d[30]) || changed(31, d[31]));
-    set("sregv", h2(d[0x5F]), changed(0x5F, d[0x5F]));
+    pane.querySelectorAll("[data-fmt-k]").forEach(btn => btn.classList.toggle("on", btn.dataset.fmtK === regFmt));
+    pane.querySelector(".ad-regs").classList.toggle("bin", regFmt === "bin");
+    set("x", f16(d[26] | d[27] << 8), changed(26, d[26]) || changed(27, d[27]));
+    set("y", f16(d[28] | d[29] << 8), changed(28, d[28]) || changed(29, d[29]));
+    set("z", f16(d[30] | d[31] << 8), changed(30, d[30]) || changed(31, d[31]));
+    set("sregv", f8(d[0x5F]), changed(0x5F, d[0x5F]));
     pane.querySelectorAll("[data-f]").forEach(inp => { const on = !!(d[0x5F] >> +inp.dataset.f & 1); inp.checked = on; inp.parentNode.classList.toggle("chg", !running && snap && !!(snap.sreg >> +inp.dataset.f & 1) !== on); });
     set("cyc", S.cpu.cycles.toLocaleString("de-DE"));
     set("freq", (freq / 1e6).toLocaleString("de-DE") + " MHz");
     set("sw", fmtTime((S.cpu.cycles - S.stopwatch) / freq) + "  ✕");
-    pane.querySelectorAll("[data-r]").forEach(b => { const i = +b.dataset.r, t = h2(d[i]); if (b.textContent !== t) b.textContent = t; b.classList.toggle("chg", changed(i, d[i])); b.title = "r" + i + " = " + d[i] + (d[i] > 127 ? " (mit Vorzeichen " + (d[i] - 256) + ")" : "") + " = " + b8(d[i]); });
+    pane.querySelectorAll("[data-r]").forEach(b => { const i = +b.dataset.r, t = f8(d[i]); if (b.textContent !== t) b.textContent = t; b.classList.toggle("chg", changed(i, d[i])); b.title = "r" + i + " = " + d[i] + (d[i] > 127 ? " (mit Vorzeichen " + (d[i] - 256) + ")" : "") + " = " + h2(d[i]) + " = " + b8(d[i]) + (running ? "" : " · Klicken zum Ändern"); });
   }
   function renderIO(full) {
     const pane = $('[data-p="io"]');
