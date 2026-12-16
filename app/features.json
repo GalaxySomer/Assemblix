@@ -29,6 +29,14 @@
       "name": "Zahlensysteme",
       "icon": "🔢",
       "desc": "Eigene Zahlensystem-Dateien (.zahlen): Zahlen umrechnen mit Rechenweg, schriftlich rechnen in Binär, Oktal und Hex, Zweierkomplement, Zahlentabellen und Notizen. Dazu ein schneller Umrechner mit Bit-Ansicht. Skriva zeigt solche Dateien als Block in der Mitschrift und bearbeitet sie hier."
+    },
+    {
+      "id": "ki",
+      "name": "KI-Assistent",
+      "icon": "✨",
+      "optional": true,
+      "requires": { "hub": "2.11.0" },
+      "desc": "Freiwillig: ein KI-Chat (Claude oder ChatGPT, eigener API-Schlüssel im HUB). Du wählst, was die KI darf: nur chatten, das Programm ansehen, Programm und Schaltung bearbeiten oder alle Dateien im Ordner. Mit Bearbeitungszugriff schreibt sie Programme, steuert die Simulation und baut eigene Schaltungen mit Bauteilen und Kabeln. Jede Änderung lässt sich rückgängig machen."
     }
   ],
   "settings": [
