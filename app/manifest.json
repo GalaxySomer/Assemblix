@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "app": "Assemblix",
- "version": "1.0.7",
+ "version": "1.1.0",
  "date": "2026-12-16",
  "repo": "GalaxySomer/Assemblix",
  "branch": "main",
@@ -64,7 +64,7 @@
    "icon": "◈",
    "desc": "Editor für AVR-Assembler (ATmega328P, Syntax wie Microchip Studio) mit Farben, Vorschlägen und Erklärungen, Übersetzen mit verständlichen Fehlermeldungen, Simulator mit Debugger (Einzelschritt, Haltepunkte, Register, I/O, Speicher, serielle Ausgabe) und Live-Bearbeitung von Assembler-Blöcken aus Skriva und Codia.",
    "deps": [],
-   "version": "1.0.4",
+   "version": "1.0.3",
    "size": 804219,
    "hash": "8c0cf0d9c274a034b9826949ec68e471d6913ef68227d00a73b82d2c0c472c43"
   },
@@ -102,6 +102,21 @@
    "version": "1.0.2",
    "size": 128407,
    "hash": "a021a1584a658e00b107248e59c41ba4186240e002fb70f5e719385e7873e7ac"
+  },
+  {
+   "id": "ki",
+   "name": "KI-Assistent",
+   "icon": "✨",
+   "optional": true,
+   "requires": {
+    "hub": "2.11.0"
+   },
+   "desc": "Freiwillig: ein KI-Chat (Claude oder ChatGPT, eigener API-Schlüssel im HUB). Du wählst, was die KI darf: nur chatten, das Programm ansehen, Programm und Schaltung bearbeiten oder alle Dateien im Ordner. Mit Bearbeitungszugriff schreibt sie Programme, steuert die Simulation und baut eigene Schaltungen mit Bauteilen und Kabeln. Jede Änderung lässt sich rückgängig machen.",
+   "deps": [],
+   "required": false,
+   "version": "1.0.3",
+   "size": 60440,
+   "hash": "cc0bf420e601dc7715a6d83e336b7566f932dd66695321fad8f5ffa27a2cb522"
   }
  ],
  "files": [
@@ -139,6 +154,13 @@
    "type": "css",
    "size": 3231,
    "sha256": "ac972f3589e288164a0b58a182cbbcf07d8073dceb706ed5721f9b289411cbd3"
+  },
+  {
+   "path": "features/ki/css/800-ki.css",
+   "feature": "ki",
+   "type": "css",
+   "size": 6556,
+   "sha256": "fc8a6f941d457a65ed4ea0e2859226b87938a503b3a2a10a78a6caecb220ae28"
   },
   {
    "path": "features/arduino/data/arduino_sonde.asm",
@@ -336,6 +358,20 @@
    "type": "js",
    "size": 26444,
    "sha256": "2c6f34516a84c630069cd31903b0edd9ad8a1cc645b9d01db554ca0ca95dd55d"
+  },
+  {
+   "path": "features/ki/js/800-ki.js",
+   "feature": "ki",
+   "type": "js",
+   "size": 33302,
+   "sha256": "9b26fd39b389d95091f181a09a2caf8ddc8f9db327b246803f33beb424285b39"
+  },
+  {
+   "path": "features/ki/js/810-ki-assemblix.js",
+   "feature": "ki",
+   "type": "js",
+   "size": 20582,
+   "sha256": "1f82359cea826af7ea6deb71a8ab5c7b2bc3fe8c440a0e0caee6dedf6b6157d1"
   },
   {
    "path": "core/js/900-start.js",
