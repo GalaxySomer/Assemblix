@@ -301,6 +301,14 @@ body.dark .ad-w { color: #c3a6ff; }
 .ad-regs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px 6px; }
 .ad-reg { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; padding: 2px 6px; border-radius: 6px; background: var(--panel-2); }
 .ad-reg span { color: var(--muted); }
+.ad-regs.bin { grid-template-columns: repeat(2, 1fr); }
+.ad-regh { display: flex; align-items: center; justify-content: space-between; }
+.ad-fmt { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; text-transform: none; letter-spacing: 0; }
+.ad-fmt button { font: 600 10.5px var(--mono); padding: 1px 7px; border: 0; background: transparent; color: var(--muted); cursor: pointer; }
+.ad-fmt button + button { border-left: 1px solid var(--line); }
+.ad-fmt button:hover { background: var(--accent-soft); }
+.ad-fmt button.on { background: var(--accent); color: #fff; }
+.ad-inp.bin { width: 150px; }
 .chg { color: #d1242f !important; font-weight: 700; }
 body.dark .chg { color: #ff8b85 !important; }
 .ad-flags label.chg { background: rgba(229,72,77,.15); }

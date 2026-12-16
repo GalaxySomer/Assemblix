@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "app": "Assemblix",
- "version": "1.0.6",
- "date": "2026-12-09",
+ "version": "1.0.7",
+ "date": "2026-12-16",
  "repo": "GalaxySomer/Assemblix",
  "branch": "main",
  "hub": {
@@ -64,9 +64,9 @@
    "icon": "◈",
    "desc": "Editor für AVR-Assembler (ATmega328P, Syntax wie Microchip Studio) mit Farben, Vorschlägen und Erklärungen, Übersetzen mit verständlichen Fehlermeldungen, Simulator mit Debugger (Einzelschritt, Haltepunkte, Register, I/O, Speicher, serielle Ausgabe) und Live-Bearbeitung von Assembler-Blöcken aus Skriva und Codia.",
    "deps": [],
-   "version": "1.0.3",
-   "size": 802021,
-   "hash": "09164b771e1e1d9c01509179b0390d7f4288ffae6f70cc7652a782d4fb822e39"
+   "version": "1.0.4",
+   "size": 804219,
+   "hash": "8c0cf0d9c274a034b9826949ec68e471d6913ef68227d00a73b82d2c0c472c43"
   },
   {
    "id": "schaltung",
@@ -116,8 +116,8 @@
    "path": "core/css/100-assemblix.css",
    "feature": "core",
    "type": "css",
-   "size": 30268,
-   "sha256": "dd614bf0a1366db4654b743082179bd3832e49519d4fb6d03d681839b05c9352"
+   "size": 30903,
+   "sha256": "1e1ed1490cfac02ac4a457b54a1195c179995c62dafd79f58ac20dff0423f996"
   },
   {
    "path": "features/schaltung/css/400-schaltung.css",
@@ -299,8 +299,8 @@
    "path": "core/js/500-debugger.js",
    "feature": "core",
    "type": "js",
-   "size": 30996,
-   "sha256": "cdce734e9fb206131052219cbfd0cc5e7bbdda34110fdf11735dd5652ed31ffb"
+   "size": 32559,
+   "sha256": "a80ab163ef1395df1f134a6b6ea531e8c316cccfafd30541f4da19eef04f675c"
   },
   {
    "path": "features/schaltung/js/520-schaltung-editor.js",
